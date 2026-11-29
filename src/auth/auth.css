@@ -15,6 +15,18 @@
   min-width: 0;
 }
 
+/* No reserved line while empty: the header shouldn't grow for a message
+   that's almost never there. Not display: none, so the live region stays
+   in the accessibility tree and the message is announced. */
+.account-error {
+  min-height: 0;
+}
+
+/* Its own line under the email and button once it has text */
+.account-error:not(:empty) {
+  flex-basis: 100%;
+}
+
 .account-email {
   margin: 0;
   font-size: var(--text-sm);
