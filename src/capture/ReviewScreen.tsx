@@ -1,3 +1,4 @@
+import { Accent } from '../brand/Accent.tsx'
 import { useEffect, useId, useReducer, useRef, useState } from 'react'
 import { HighlightSummary } from '../highlights/HighlightSummary.tsx'
 import type { Book } from './books.ts'
@@ -175,7 +176,7 @@ export function ReviewScreen({
   return (
     <section className="stack" aria-busy={saving}>
       <h2 ref={headingRef} tabIndex={-1} className="step-heading">
-        Review highlights
+        <Accent text="Review highlights" />
       </h2>
       <p className="context">
         {book.title} · p. {pageNumber} · {highlightCount(count)}

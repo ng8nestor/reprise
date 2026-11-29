@@ -7,9 +7,16 @@
 
 .error-fallback-title {
   margin: 0;
-  font-size: var(--text-quote);
+  font-size: var(--text-lg);
   font-weight: var(--weight-strong);
-  line-height: var(--leading-tight);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.error-fallback-title em {
+  font-family: var(--font-quote);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-serif);
 }
 
 .error-fallback > .button {

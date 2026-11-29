@@ -1,3 +1,4 @@
+import { Accent } from '../brand/Accent.tsx'
 import { useEffect, useId, useState, type FormEvent } from 'react'
 import { BOOK_KINDS, type BookKind } from '../../shared/vocabulary.ts'
 import { addBook, fetchBooks, type Book } from './books.ts'
@@ -51,7 +52,7 @@ export function BookStep({ onPick, onBack }: BookStepProps) {
   return (
     <section className="stack" aria-busy={books.status === 'loading'}>
       <h2 ref={headingRef} tabIndex={-1} className="step-heading">
-        Which book?
+        <Accent text="Which book?" />
       </h2>
 
       {books.status === 'loading' && <p className="muted">Loading books…</p>}

@@ -1,3 +1,4 @@
+import { Accent } from '../brand/Accent.tsx'
 import { useRef, type ChangeEvent } from 'react'
 import type { Book } from './books.ts'
 import { useFocusOnMount } from './useFocusOnMount.ts'
@@ -32,7 +33,7 @@ export function PhotoStep({
   return (
     <section className="stack" aria-busy={preparing}>
       <h2 ref={headingRef} tabIndex={-1} className="step-heading">
-        Photograph the page
+        <Accent text="Photograph the page" />
       </h2>
       <p className="context">
         {book.title} · p. {pageNumber}

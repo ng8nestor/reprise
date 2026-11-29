@@ -1,3 +1,4 @@
+import { Accent } from '../brand/Accent.tsx'
 import { useId, useState, type FormEvent } from 'react'
 import type { Book } from './books.ts'
 import { parsePageNumber } from './pageNumber.ts'
@@ -35,7 +36,7 @@ export function PageStep({
   return (
     <section className="stack">
       <h2 ref={headingRef} tabIndex={-1} className="step-heading">
-        Which page?
+        <Accent text="Which page?" />
       </h2>
       <p className="context">{book.title}</p>
 

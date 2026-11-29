@@ -32,8 +32,8 @@
   margin: 0;
   padding: var(--space-3);
   font-family: var(--font-quote);
-  font-size: var(--text-base);
-  line-height: var(--leading-relaxed);
+  font-size: var(--text-quote);
+  line-height: var(--leading-normal);
   color: var(--color-ink);
   background: var(--tint);
   border-radius: var(--radius-sm);

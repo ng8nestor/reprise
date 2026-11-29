@@ -11,8 +11,8 @@
   font-size: var(--text-base);
   color: var(--color-ink);
   background: var(--color-surface);
-  /* ink-muted, not a border token: a control's edge needs 3:1 contrast */
-  border: var(--border-width) solid var(--color-ink-muted);
+  /* control-edge: a control's edge needs 3:1 contrast */
+  border: var(--border-width) solid var(--color-control-edge);
   border-radius: var(--radius-sm);
 }
 

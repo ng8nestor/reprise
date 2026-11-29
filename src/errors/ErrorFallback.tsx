@@ -1,3 +1,4 @@
+import { Wordmark } from '../brand/Wordmark.tsx'
 import './errors.css'
 
 // Shown by the error boundary in main.tsx when rendering crashes. It stands
@@ -7,11 +8,13 @@ export function ErrorFallback() {
   return (
     <div className="page">
       <header className="page-header">
-        <h1 className="wordmark">reprise</h1>
+        <Wordmark />
       </header>
       <main>
         <section className="card error-fallback" role="alert">
-          <h2 className="error-fallback-title">Something went wrong</h2>
+          <h2 className="error-fallback-title">
+            Something went <em>wrong</em>
+          </h2>
           <p className="muted">
             Reload to try again. Anything you already saved is safe.
           </p>
