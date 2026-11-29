@@ -4,6 +4,7 @@
   "ignorePatterns": ["shared/database.types.ts"],
   "rules": {
     "react/rules-of-hooks": "error",
+    "typescript/no-explicit-any": "error",
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
   },
   "overrides": [
