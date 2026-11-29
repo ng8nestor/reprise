@@ -1,0 +1,236 @@
+{
+  "sign-in": {
+    "320": {
+      "width": 320,
+      "overflow": false,
+      "textChecked": 4,
+      "lowestContrast": {
+        "text": "reprise",
+        "ratio": 16,
+        "min": 3
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    },
+    "390": {
+      "width": 390,
+      "overflow": false,
+      "textChecked": 4,
+      "lowestContrast": {
+        "text": "reprise",
+        "ratio": 16,
+        "min": 3
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    }
+  },
+  "home": {
+    "320": {
+      "width": 320,
+      "overflow": false,
+      "textChecked": 6,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    },
+    "390": {
+      "width": 390,
+      "overflow": false,
+      "textChecked": 6,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    }
+  },
+  "daily-review": {
+    "320": {
+      "width": 320,
+      "overflow": false,
+      "textChecked": 16,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    },
+    "390": {
+      "width": 390,
+      "overflow": false,
+      "textChecked": 16,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    }
+  },
+  "browse": {
+    "320": {
+      "width": 320,
+      "overflow": false,
+      "textChecked": 60,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    },
+    "390": {
+      "width": 390,
+      "overflow": false,
+      "textChecked": 60,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    }
+  },
+  "capture-book": {
+    "320": {
+      "width": 320,
+      "overflow": false,
+      "textChecked": 12,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    },
+    "390": {
+      "width": 390,
+      "overflow": false,
+      "textChecked": 12,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    }
+  },
+  "capture-page": {
+    "320": {
+      "width": 320,
+      "overflow": false,
+      "textChecked": 8,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    },
+    "390": {
+      "width": 390,
+      "overflow": false,
+      "textChecked": 8,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    }
+  },
+  "capture-reading": {
+    "320": {
+      "width": 320,
+      "overflow": false,
+      "textChecked": 6,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    },
+    "390": {
+      "width": 390,
+      "overflow": false,
+      "textChecked": 6,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    }
+  },
+  "capture-review": {
+    "320": {
+      "width": 320,
+      "overflow": false,
+      "textChecked": 35,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    },
+    "390": {
+      "width": 390,
+      "overflow": false,
+      "textChecked": 35,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    }
+  },
+  "capture-edit": {
+    "320": {
+      "width": 320,
+      "overflow": false,
+      "textChecked": 59,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    },
+    "390": {
+      "width": 390,
+      "overflow": false,
+      "textChecked": 59,
+      "lowestContrast": {
+        "text": "reader@example.com",
+        "ratio": 5.57,
+        "min": 4.5
+      },
+      "contrastFailures": [],
+      "targetFailures": []
+    }
+  }
+}
