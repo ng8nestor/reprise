@@ -1,5 +1,7 @@
 # v0.2 design directions
 
+**Chosen: B · Portfolio** (Nov 29, 2026). The implemented result and its measurements are in the README's [Design refresh](../../../README.md#design-refresh-v02) section; the decisions are in [DESIGN.md](../../../DESIGN.md).
+
 Two directions for the refresh, previewed on the real app before any source change. Each is a stylesheet layered over the v1 CSS by the screenshot script (`DIRECTION=… node --env-file=.env scripts/design/screenshots.ts …`), so the screens, data and behavior are the app's own. Data is demo fixtures from public-domain books.
 
 ![Before, direction A and direction B on four screens at 390px](compare.png)

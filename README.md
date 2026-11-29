@@ -6,13 +6,11 @@ A phone app that turns photos of highlighted book pages into a spaced-repetition
 
 Signups are closed. reprise is a single-user app, so the live site is a sign-in screen for its owner. The code, the decisions behind it, and the accuracy method are all in this repository.
 
-<!--
-TODO: add 2-3 phone screenshots to docs/screenshots/ and uncomment.
+| Capture review                                             | Daily review                                           | Browse                                     |
+| ---------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------ |
+| ![Capture review](docs/design/after/08-capture-review.png) | ![Daily review](docs/design/after/03-daily-review.png) | ![Browse](docs/design/after/04-browse.png) |
 
-| Capture review | Daily review | Browse |
-| --- | --- | --- |
-| ![Capture review](docs/screenshots/capture-review.png) | ![Daily review](docs/screenshots/daily-review.png) | ![Browse](docs/screenshots/browse.png) |
--->
+Screenshots use demo data from public-domain books (Thoreau, Darwin, Franklin); see [Design refresh](#design-refresh-v02).
 
 ## What it does
 
@@ -121,14 +119,19 @@ Declared a pass, and the prompt was frozen at v3. The remaining issues at v3 wer
 
 Run on 2026-11-19 with model `claude-sonnet-5-5` and prompt `extract-v3`. The eval set is 16 pages of _Napoleon: A Life_ (pp. 48–63) with 42 labeled highlights. The model returned 45, and 41 of them matched a label. None of these pages were used while tuning the prompt.
 
-| Metric                                   | Result                        |
-| ---------------------------------------- | ----------------------------- |
-| Highlight detection: recall              | 97.6% (41/42)                 |
-| Highlight detection: precision           | 91.1% (41/45)                 |
-| Highlight detection: F1                  | 94.3%                         |
-| Color, on matched highlights             | 100% (41/41)                  |
-| Exact text, on matched highlights        | 100% (41/41)                  |
-| Codes and symbols, on matched highlights | 5 of 6 (precision and recall) |
+Accuracy per field, on 16 held-out pages:
+
+| Field                 | Measure                         | Result    | Count |
+| --------------------- | ------------------------------- | --------- | ----- |
+| Highlights (detected) | Recall                          | **97.6%** | 41/42 |
+| Highlights (detected) | Precision                       | **91.1%** | 41/45 |
+| Highlights (detected) | F1                              | **94.3%** |       |
+| Color                 | Accuracy, on matched highlights | **100%**  | 41/41 |
+| Text                  | Exact match, on matched         | **100%**  | 41/41 |
+| Codes and symbols     | Precision, on matched           | **83.3%** | 5/6   |
+| Codes and symbols     | Recall, on matched              | **83.3%** | 5/6   |
+
+Per-page counts are in [eval/RESULTS.md](eval/RESULTS.md).
 
 **Where the errors are.** There are four extra highlights and one miss.
 
@@ -151,9 +154,80 @@ Run on 2026-11-19 with model `claude-sonnet-5-5` and prompt `extract-v3`. The ev
 
 **Next step.** Prompt v4 will pass the page number I type to the model so it can ignore the facing page. I will measure it on the same stored photos, so the comparison with v3 changes only the prompt.
 
+## Design refresh (v0.2)
+
+v0.2 redesigned every screen without changing behaviour or data. It puts reprise in the same visual family as [my portfolio](https://nestor-gonzalez-portfolio.vercel.app/) and nest-finance: cool paper, black ink, Inter Tight with an italic Newsreader accent on headings, ink pills and hairlines. The daily review is the one bold screen: while a card is up, the screen goes dark and the quote is the only thing lit, drawn by the same highlighter sweep as v1. The rules, tokens and every decision with its alternative are in [DESIGN.md](DESIGN.md).
+
+![Before and after at 390px: home, daily review, capture review, browse](docs/design/before-after.png)
+
+**How it was chosen.** Two directions were written as stylesheets over the real app and previewed and audited on every screen before any source changed. Direction B was chosen over a calmer "v1, sharpened" direction for brand continuity. The comparison and decision table are in [docs/design/directions](docs/design/directions/README.md).
+
+### Measured results
+
+Lighthouse 13.6 on a local production build (`vite preview`), median of 3 runs per form factor, with the same script before and after ([`scripts/design/lighthouse.ts`](scripts/design/lighthouse.ts); raw numbers in [before](docs/design/before/lighthouse.json) and [after](docs/design/after/lighthouse.json)). Only the sign-in screen can be audited this way: everything else is behind a session, and the app has no routes.
+
+| Sign-in screen | Performance | Accessibility | Best practices | SEO          | LCP           | Transfer        |
+| -------------- | ----------- | ------------- | -------------- | ------------ | ------------- | --------------- |
+| Mobile         | 100 → 99    | 100           | **96 → 100**   | **82 → 100** | 0.8 s → 2.0 s | 171 KB → 184 KB |
+| Desktop        | 100         | 100           | **96 → 100**   | **82 → 100** | 0.2 s → 0.4 s | 171 KB → 184 KB |
+
+- **Best practices and SEO** were the measurable gaps. `/favicon.ico` was a 404 (now an SVG favicon traced from the wordmark), there was no meta description, and `robots.txt` was answered with the app's HTML (now a real file).
+- **LCP is the cost of a web font, and I'm reporting it rather than hiding it.** v1's largest element was the text wordmark in the system font. In v2 the wordmark is an SVG path, so Lighthouse's largest element is now a form label set in Inter Tight. Lighthouse's throttled model puts that 23 KB font on the critical path and simulates it on slow 4G, which gives 2.0 s. On a real device the font is preloaded with `font-display: optional`, which caps the wait at 100 ms and never repaints the text late. I measured `swap` too; it gave the same 2.0 s and a visible repaint. Desktop stays at Performance 100, with LCP 0.2 s → 0.4 s for the same reason.
+- **Transfer is up 13 KB** because the font (23 KB) is more than the code split saved (11 KB of JavaScript).
+
+The code split, from the Vite build (minified, with gzip):
+
+|                                           | Before          | After                               |
+| ----------------------------------------- | --------------- | ----------------------------------- |
+| JavaScript loaded on the sign-in screen   | 587 KB (173 KB) | **540 KB (161 KB)**                 |
+| Signed-in screens, loaded after sign-in   | (in the above)  | 55 KB (16 KB), one lazy chunk       |
+| Unused JavaScript on sign-in (Lighthouse) | 124 KiB         | 112 KiB                             |
+| Web fonts                                 | none            | 137 KB subset (source files 324 KB) |
+
+The signed-in chunk is fetched as soon as a sign-in field gets focus, so it is normally there before the session is. The rest of the sign-in bundle is react-dom (202 KB), Supabase (~200 KB, of which 55 KB is the realtime client the app never uses; dropping it is parked in [PARKING_LOT.md](PARKING_LOT.md)) and Sentry (88 KB), which must start before the app does.
+
+**The design rules, measured on every screen.** [`scripts/design/screenshots.ts`](scripts/design/screenshots.ts) drives headless Chrome through all 9 screens at 390px and 320px. On each one it measures every visible text node against the background actually behind it, the size of every control, and horizontal scroll ([before](docs/design/before/audit.json), [after](docs/design/after/audit.json)).
+
+|                                  | Before (v1) | After (v2) |
+| -------------------------------- | ----------- | ---------- |
+| Text nodes measured              | 412         | 408        |
+| Lowest contrast                  | 5.57:1      | **6.38:1** |
+| Below 4.5:1 (3:1 for large text) | 0           | 0          |
+| Controls under 48px              | 0           | 0          |
+| Horizontal scroll at 320px       | none        | none       |
+
+The audit also caught a regression during the build: the account email stayed grey on the dark review screen (2.86:1), and it was fixed before these numbers. `test/tokens.test.ts` now checks 4.5:1 for every text pair, the review stage included, and 3:1 for control edges and focus rings.
+
+### What changed
+
+- **Tokens** (`src/styles/tokens.css`): new paper, ink and muted values. The muted grey now passes on the pink highlight, where v1's measured 4.25:1. New roles: a 3:1 control edge, a green accent that only draws focus rings, and the review stage. Pink and yellow highlights and their meanings are unchanged.
+- **Type**: Inter Tight and Newsreader, self-hosted and cut down with fontTools from 324 KB to 137 KB (exact commands in DESIGN.md). Headings set their last word in the italic serif through one helper (`src/brand/Accent.tsx`). The wordmark is the italic traced to a path, so the sign-in screen needs only Inter Tight.
+- **Screens**: a slim header with a quiet Sign out; Home as one focal pill plus hairline rows; the review stage with 64px grade buttons pinned in the thumb zone; pills everywhere else.
+- **Code split**: the signed-in screens are one lazy chunk (`src/signedInChunk.ts`).
+
+### Reproduce
+
+The screenshots need no account: the script plants a demo session and answers every Supabase and `/api/extract` request itself, with public-domain fixtures, so nothing reaches a real project. Its only dependency is Chrome; it talks to it over the DevTools protocol with Node's built-in WebSocket.
+
+```bash
+npm run build && npm run preview -- --port 4173
+```
+
+```bash
+node scripts/design/lighthouse.ts docs/design/after
+```
+
+```bash
+node --env-file=.env scripts/design/screenshots.ts docs/design/after
+```
+
+```bash
+node scripts/design/compare.ts docs/design/before-after.png "Before (v1)=docs/design/before" "After (v2)=docs/design/after"
+```
+
 ## Testing and CI
 
-There are 395 tests in 35 files, run with Vitest. They cover:
+There are 407 tests in 36 files, run with Vitest. They cover:
 
 - the Leitner scheduler, including date handling in the phone's time zone;
 - the extraction parser and hyphen normalizer;
@@ -161,7 +235,8 @@ There are 395 tests in 35 files, run with Vitest. They cover:
 - save, review, browse-filter, and error-message logic, written as pure functions;
 - the eval scoring;
 - Sentry: what an event may carry after scrubbing, that the user id is set before the signed-in screens render, the build-time upload settings, the debug-ID fix that keeps uploaded source maps lined up, and the bundle leak check;
-- WCAG 4.5:1 contrast for the text and background color pairs in the design tokens;
+- WCAG contrast in the design tokens: 4.5:1 for every text and background pair (including the review stage), 3:1 for control edges and focus rings;
+- the heading accent split (`src/brand/accent.ts`);
 - a check that the database's allowed colors, codes, and symbols match `shared/vocabulary.ts`.
 
 What is not covered: no test talks to a live database, so RLS and the foreign keys are not exercised in CI, and there are no component or end-to-end tests.
@@ -199,7 +274,7 @@ Other scripts: `npm test`, `npm run lint`, `npm run format:check`, `npm run extr
 
 ## Scope and roadmap
 
-[SCOPE.md](SCOPE.md) is the contract for v0.1, and anything outside it goes to [PARKING_LOT.md](PARKING_LOT.md) instead of into code.
+[SCOPE.md](SCOPE.md) is the contract for v0.1 and v0.2, and anything outside it goes to [PARKING_LOT.md](PARKING_LOT.md) instead of into code.
 
 **In v0.1:** single-user email login with RLS on every table; photo capture with extraction, editing, and atomic save; daily review on a Leitner schedule; browsing with book, color, and code filters; unit tests and CI; an accuracy eval; Sentry error tracking in the browser, scrubbed to the user id, with source maps.
 
@@ -207,7 +282,9 @@ Other scripts: `npm test`, `npm run lint`, `npm run format:check`, `npm run extr
 
 - **Text search box.** It was first in the cut order. Browsing by book, color, and code covers narrowing down highlights, and capture, storage, and review were never to be cut.
 
-**v0.2:**
+**In v0.2 (done):** a review pass for bugs, then the [design refresh](#design-refresh-v02), with behaviour and data unchanged.
+
+**Next:**
 
 - Handwritten margin notes, beyond the fixed codes.
 - Custom codes defined per book, and later per reader, so another reader can use their own colors and codes.
