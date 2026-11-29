@@ -22,4 +22,3 @@ From the v0.2 review pass (Nov 29), too big or too opinionated for a bug fix:
 - `auth_unavailable` (502 from /api/extract) shows "Couldn't read this page", which blames the photo. Give it its own message.
 - Component or end-to-end tests: the stale-photo and stale "Load more" fixes have no automated test because there is no component test setup (would need a new dev dependency).
 - Secondary buttons and book options use --color-border-strong (1.5:1). Not a WCAG failure, since the label identifies the button, but the edge is faint. Revisit in the design refresh.
-- Eval docs disagree on size: SCOPE says 20 pages (5 dev + 16 test, which is 21), DECISIONS says 15, RESULTS says 16. Settle on "16 held-out pages, plus 5 dev pages" everywhere.
