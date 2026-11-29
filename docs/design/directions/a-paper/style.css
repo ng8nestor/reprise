@@ -1,0 +1,151 @@
+/* Direction A, "Paper": a preview, layered over the v1 CSS by
+   scripts/design/screenshots.ts (DIRECTION=docs/design/directions/a-paper).
+   Calm Apple/Stripe polish on the v1 system: same warm paper and ink, same
+   system fonts (0 KB of web fonts), sharper type, hairline structure, and
+   one bold screen (daily review) done with scale, not colour. */
+
+:root {
+  --color-bg: #faf8f5;
+  --color-surface: #ffffff;
+  --color-border: #ebe5dc;
+  --color-border-strong: #d9d1c5;
+  /* New: the 3:1 edge for inputs, chips and secondary buttons */
+  --color-control-edge: #8a8178;
+  --color-ink: #1f1c19;
+  /* Darker than v1 (#6b635a): 5.28:1 on the pink tint, was 4.25 */
+  --color-ink-muted: #5c554d;
+
+  --text-display: 2rem;
+  --text-review: 1.75rem;
+  --tracking-tight: -0.022em;
+  --weight-display: 650;
+  --shadow-card:
+    0 0 0 1px rgb(31 28 25 / 0.06), 0 1px 2px rgb(31 28 25 / 0.04),
+    0 8px 24px rgb(31 28 25 / 0.05);
+}
+
+/* Chrome: a slim bar, not a block. Sign out becomes a quiet text button. */
+.page {
+  padding-block-start: var(--space-3);
+}
+.page-header {
+  margin-block-end: var(--space-6);
+  padding-block-end: var(--space-2);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+.wordmark {
+  font-size: 1.25rem;
+  letter-spacing: var(--tracking-tight);
+}
+.account-bar {
+  gap: 0;
+}
+.account-bar .button-secondary {
+  border-color: transparent;
+  color: var(--color-ink-muted);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+  padding-inline: var(--space-3);
+}
+
+/* Type does the work */
+.step-heading {
+  font-size: var(--text-display);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-tight);
+}
+.button {
+  border-radius: var(--radius-md);
+  letter-spacing: -0.005em;
+}
+.button-secondary,
+.button-danger,
+.chip,
+.field input,
+.field select,
+.quote-input,
+.option {
+  border-color: var(--color-control-edge);
+}
+.button-secondary {
+  background: var(--color-surface);
+}
+
+/* Home: one focal action, then a grouped list (Apple Settings style) */
+.home {
+  gap: 0;
+}
+.home > .button-focal {
+  margin-block-end: var(--space-5);
+  min-height: calc(var(--tap-min) + var(--space-6));
+  border-radius: var(--radius-lg);
+  font-size: var(--text-quote);
+}
+.home > .button-secondary {
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+  text-align: start;
+  min-height: calc(var(--tap-min) + var(--space-3));
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 0 0 1px var(--color-border);
+  font-weight: var(--weight-regular);
+}
+.home > .button-secondary::after {
+  content: '›';
+  font-size: var(--text-quote);
+  color: var(--color-ink-muted);
+}
+.home > .button-secondary:nth-child(2) {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.home > .button-secondary:last-child {
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+/* Daily review: the one bold screen. Bigger quote, more air, and the two
+   grade buttons pinned in the thumb zone. */
+section:has(> .grade-buttons) .review-quote {
+  font-size: var(--text-review);
+  line-height: 1.45;
+}
+section:has(> .grade-buttons) .highlight-card {
+  padding: var(--space-6) var(--space-5);
+  min-height: 52vh;
+  align-content: start;
+}
+section:has(> .grade-buttons) > .stack > .context {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.grade-buttons {
+  position: sticky;
+  bottom: 0;
+  margin-inline: calc(-1 * var(--space-4));
+  padding: var(--space-3) var(--space-4)
+    calc(var(--space-3) + var(--safe-bottom));
+  background: var(--color-bg);
+}
+.grade-buttons .button {
+  min-height: calc(var(--tap-min) + var(--space-4));
+  border-radius: var(--radius-lg);
+  font-size: 1.125rem;
+}
+section:has(> .grade-buttons) > .button-secondary:last-child {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-ink-muted);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+/* Cards and lists */
+.highlight-summary {
+  padding: var(--space-5);
+}
+.summary-quote {
+  font-size: 1.0625rem;
+}

@@ -1,0 +1,236 @@
+/* Direction B, "Portfolio": a preview, layered over the v1 CSS by
+   scripts/design/screenshots.ts (DIRECTION=docs/design/directions/b-portfolio).
+   The same family as nestor-gonzalez-portfolio and nest-finance: cool
+   paper, black ink, Inter Tight with an italic Newsreader accent, pills and
+   hairlines. The daily review is the one bold screen: a black stage, the
+   quote large in Newsreader on the highlighter tint. */
+
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/__direction/fonts/inter-tight-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/__direction/fonts/newsreader-latin-opsz-normal.woff2')
+    format('woff2-variations');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/__direction/fonts/newsreader-latin-opsz-italic.woff2')
+    format('woff2-variations');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-border: #e3e6eb;
+  --color-border-strong: #ced2d9;
+  --color-control-edge: #868c97;
+  --color-ink: #000000;
+  /* 4.8:1 on the pink tint (the portfolio's #626873 is 4.1) */
+  --color-ink-muted: #555b65;
+  --color-on-ink: #ffffff;
+  /* Green does one job: focus and "you're done", never a highlight */
+  --color-accent: #006847;
+  /* The review stage */
+  --color-stage: #0b0c0e;
+  --color-on-stage: #ffffff;
+  --color-on-stage-muted: #a9afb9;
+  --color-stage-edge: #6b717c;
+
+  --font-ui: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-quote: 'Newsreader', ui-serif, Georgia, serif;
+  --text-display: 2.25rem;
+  --text-review: 2rem;
+  --tracking-display: -0.045em;
+  --radius-md: 999px;
+  --shadow-card: 0 0 0 1px var(--color-border);
+}
+
+body {
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline-color: var(--color-accent);
+}
+
+/* Chrome: wordmark in the editorial italic, account as a quiet text link */
+.page {
+  padding-block-start: var(--space-4);
+}
+.wordmark {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-weight: 450;
+  font-size: 1.875rem;
+  letter-spacing: -0.02em;
+}
+.account-bar {
+  gap: 0;
+}
+.account-bar .button-secondary {
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+  padding-inline: var(--space-3);
+}
+.account-email {
+  color: var(--color-ink-muted);
+}
+
+/* Headings: tight sans, last word in the italic serif (the portfolio's
+   "I build software & make films.") */
+.step-heading {
+  font-size: var(--text-display);
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+}
+.step-heading em {
+  font-family: var(--font-quote);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Pills */
+.button {
+  font-weight: 550;
+}
+.button-secondary,
+.button-danger,
+.chip,
+.field input,
+.field select,
+.quote-input,
+.option {
+  border-color: var(--color-control-edge);
+}
+.button-secondary {
+  background: var(--color-surface);
+}
+.option,
+.field input,
+.field select {
+  border-radius: var(--radius-sm);
+}
+
+/* Home: one black pill, then hairline rows */
+.home {
+  gap: 0;
+}
+.home > .button-focal {
+  margin-block-end: var(--space-6);
+  min-height: calc(var(--tap-min) + var(--space-5));
+  font-size: 1.25rem;
+}
+.home > .button-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(var(--tap-min) + var(--space-4));
+  padding-inline: 0;
+  border: 0;
+  border-block-start: var(--border-width) solid var(--color-border-strong);
+  border-radius: 0;
+  background: transparent;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.home > .button-secondary:last-child {
+  border-block-end: var(--border-width) solid var(--color-border-strong);
+}
+.home > .button-secondary::after {
+  content: '→';
+  color: var(--color-ink-muted);
+}
+
+/* Cards: hairline, no shadow */
+.card {
+  border-radius: 20px;
+}
+.summary-quote,
+.quote-input {
+  font-size: 1.125rem;
+}
+
+/* Daily review: the stage. The whole screen goes black while a card is
+   up; the quote sits on its highlighter tint, so its contrast is the same
+   ink-on-tint pair as everywhere else. */
+body:has(.grade-buttons) {
+  background: var(--color-stage);
+  color: var(--color-on-stage);
+}
+body:has(.grade-buttons) .account-email,
+body:has(.grade-buttons) .context,
+body:has(.grade-buttons) .mark {
+  color: var(--color-on-stage-muted);
+}
+body:has(.grade-buttons) .mark {
+  border-color: var(--color-stage-edge);
+}
+body:has(.grade-buttons) :focus-visible {
+  outline-color: var(--color-on-stage);
+}
+section:has(> .grade-buttons) .highlight-card {
+  background: transparent;
+  box-shadow: none;
+  padding: var(--space-5) 0;
+  min-height: 50vh;
+  align-content: start;
+}
+section:has(> .grade-buttons) .review-quote {
+  font-size: var(--text-review);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+section:has(> .grade-buttons) .review-quote-text {
+  color: var(--color-ink);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: var(--space-2);
+}
+section:has(> .grade-buttons) > .stack > .context {
+  font-variant-numeric: tabular-nums;
+}
+.grade-buttons {
+  position: sticky;
+  bottom: 0;
+  margin-inline: calc(-1 * var(--space-4));
+  padding: var(--space-3) var(--space-4)
+    calc(var(--space-3) + var(--safe-bottom));
+  background: var(--color-stage);
+}
+.grade-buttons .button {
+  min-height: calc(var(--tap-min) + var(--space-4));
+  font-size: 1.125rem;
+}
+.grade-buttons .button-primary {
+  background: var(--color-on-stage);
+  color: var(--color-ink);
+}
+.grade-buttons .button-secondary,
+body:has(.grade-buttons) .account-bar .button-secondary {
+  background: transparent;
+  color: var(--color-on-stage);
+  border-color: var(--color-stage-edge);
+}
+body:has(.grade-buttons) .account-bar .button-secondary {
+  border-color: transparent;
+}
+section:has(> .grade-buttons) > .button-secondary:last-child {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-on-stage-muted);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
