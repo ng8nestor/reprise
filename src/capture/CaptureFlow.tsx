@@ -66,10 +66,15 @@ export function CaptureFlow({ onExit }: CaptureFlowProps) {
   const [step, setStep] = useState<Step>({ name: 'book' })
   const requestRef = useRef<AbortController | null>(null)
   const photoUrlRef = useRef<string | null>(null)
+  // Bumped whenever the photo being prepared stops mattering (Back, a new
+  // photo, leaving the flow). Shrinking a photo takes a moment and can't be
+  // aborted, so handlePhoto checks this before moving on to extraction.
+  const photoRunRef = useRef(0)
 
   // Leaving the flow cancels a running request and frees the photo.
   useEffect(
     () => () => {
+      photoRunRef.current++
       requestRef.current?.abort()
       if (photoUrlRef.current) URL.revokeObjectURL(photoUrlRef.current)
     },
@@ -122,16 +127,18 @@ export function CaptureFlow({ onExit }: CaptureFlowProps) {
   }
 
   async function handlePhoto(book: Book, pageNumber: number, file: File) {
+    const run = ++photoRunRef.current
     setStep({ name: 'photo', book, pageNumber, preparing: true, error: null })
     let photo: Photo
     try {
       const jpeg = await shrinkPhoto(file)
-      photo = {
-        jpeg,
-        url: keepPhotoUrl(jpeg),
-        base64: await blobToBase64(jpeg),
-      }
+      const base64 = await blobToBase64(jpeg)
+      // Back was tapped (or the flow closed) while the photo was being
+      // prepared: don't send it to /api/extract or pull me forward.
+      if (run !== photoRunRef.current) return
+      photo = { jpeg, url: keepPhotoUrl(jpeg), base64 }
     } catch {
+      if (run !== photoRunRef.current) return
       setStep({
         name: 'photo',
         book,
@@ -198,13 +205,14 @@ export function CaptureFlow({ onExit }: CaptureFlowProps) {
           preparing={step.preparing}
           error={step.error}
           onPhoto={(file) => void handlePhoto(step.book, step.pageNumber, file)}
-          onBack={() =>
+          onBack={() => {
+            photoRunRef.current++
             setStep({
               name: 'page',
               book: step.book,
               pageNumber: step.pageNumber,
             })
-          }
+          }}
         />
       )
     case 'reading':
