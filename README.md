@@ -153,7 +153,7 @@ Run on 2026-11-19 with model `claude-sonnet-5-5` and prompt `extract-v3`. The ev
 
 ## Testing and CI
 
-There are 391 tests in 35 files, run with Vitest. They cover:
+There are 395 tests in 35 files, run with Vitest. They cover:
 
 - the Leitner scheduler, including date handling in the phone's time zone;
 - the extraction parser and hyphen normalizer;
