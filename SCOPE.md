@@ -30,8 +30,8 @@
 6. Search: text search + filters for book, color, code.
 7. Baseline: TypeScript, Zod, retries, error handling, loading/error/empty
    states, Sentry, tests (scheduler + parser), GitHub Actions CI.
-8. Eval: 20 hand-labeled pages (5 dev pages from the kill test + 16 test
-   pages from Napoleon), accuracy measured per field.
+8. Eval: 16 held-out pages from Napoleon (accuracy measured per field),
+   plus the 5 dev pages from the kill test, which are not scored.
 9. Design system locked before any CSS. Light theme. One signature animation.
 
 ## In v0.2 - Design Refresh
