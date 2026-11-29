@@ -1,3 +1,4 @@
+import { Accent } from '../brand/Accent.tsx'
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
 import { highlightLabel } from '../capture/highlightLabel.ts'
 import { gradeErrorMessage } from '../capture/saveError.ts'
@@ -95,7 +96,7 @@ function QueueStatus({ failed, onRetry, onExit }: QueueStatusProps) {
   return (
     <section className="stack" aria-busy={!failed}>
       <h2 ref={headingRef} tabIndex={-1} className="step-heading">
-        Today's review
+        <Accent text="Today's review" />
       </h2>
       {failed ? (
         <>
@@ -159,15 +160,17 @@ function CardSession({ cards, index, onNext, onExit }: CardSessionProps) {
   }
 
   return (
-    <section className="stack" aria-busy={saving}>
+    <section className="stack review-stage" aria-busy={saving}>
       <h2 ref={headingRef} tabIndex={-1} className="step-heading">
-        Today's review
+        <Accent text="Today's review" />
       </h2>
 
       {/* The buttons below stay put while the card changes, so focus stays
           on the button I pressed; this region reads each new card out. */}
       <div className="stack" aria-live="polite">
-        <p className="context">{progressLabel(index, cards.length)}</p>
+        <p className="context review-progress">
+          {progressLabel(index, cards.length)}
+        </p>
         {/* Keyed by highlight, so each card mounts fresh and the sweep
             plays again. */}
         <CardView key={card.id} card={card} />
@@ -197,11 +200,7 @@ function CardSession({ cards, index, onNext, onExit }: CardSessionProps) {
         {error}
       </p>
 
-      <button
-        type="button"
-        className="button button-secondary"
-        onClick={onExit}
-      >
+      <button type="button" className="button button-quiet" onClick={onExit}>
         Back to Home
       </button>
     </section>
@@ -240,7 +239,7 @@ function EndState({ heading, onExit }: EndStateProps) {
   return (
     <section className="stack">
       <h2 ref={headingRef} tabIndex={-1} className="step-heading">
-        {heading}
+        <Accent text={heading} />
       </h2>
       <button type="button" className="button button-primary" onClick={onExit}>
         Back to Home
