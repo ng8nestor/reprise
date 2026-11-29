@@ -9,8 +9,9 @@
 .review-quote {
   margin: 0;
   font-family: var(--font-quote);
-  font-size: var(--text-quote);
-  line-height: var(--leading-relaxed);
+  font-size: var(--text-review);
+  line-height: var(--leading-quote);
+  letter-spacing: var(--tracking-serif);
   color: var(--color-ink);
   overflow-wrap: anywhere;
 }
@@ -27,6 +28,7 @@
    token is 0ms, so it appears at once. */
 .review-quote-text {
   padding-inline: var(--space-1);
+  color: var(--color-ink);
   background-image: linear-gradient(var(--tint), var(--tint));
   background-repeat: no-repeat;
   background-size: 100% 100%;
@@ -39,14 +41,75 @@
   }
 }
 
+/* The stage (DESIGN.md rule 8): while a card is up, the whole screen goes
+   dark and the quote is the only thing lit. The quote keeps ink on its
+   tint, the same pair as everywhere else, so its contrast doesn't change.
+   The empty and "all done" screens stay light. */
+body:has(.review-stage) {
+  background: var(--color-stage);
+  color: var(--color-on-stage);
+}
+
+.page:has(.review-stage) .account-email,
+.page:has(.review-stage) .context,
+.page:has(.review-stage) .mark,
+.page:has(.review-stage) .button-quiet {
+  color: var(--color-on-stage-muted);
+}
+
+.page:has(.review-stage) .mark {
+  border-color: var(--color-stage-edge);
+}
+
+.page:has(.review-stage) :focus-visible {
+  outline-color: var(--color-on-stage);
+}
+
+.review-stage .highlight-card {
+  min-height: var(--review-card-min);
+  align-content: start;
+  padding: var(--space-5) 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.review-progress {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pinned in the thumb zone while the quote scrolls, like the Save bar */
 .grade-buttons {
+  position: sticky;
+  bottom: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-3);
+  margin-inline: calc(-1 * var(--space-4));
+  padding: var(--space-3) var(--space-4)
+    calc(var(--space-3) + var(--safe-bottom));
+  background: var(--color-stage);
 }
 
 .grade-buttons .button {
   width: 100%;
+  min-height: var(--tap-large);
+  font-size: var(--text-quote);
   /* No double-tap zoom on iOS, so two quick taps stay two taps */
   touch-action: manipulation;
+}
+
+.grade-buttons .button-primary {
+  background: var(--color-on-stage);
+  color: var(--color-ink);
+}
+
+.grade-buttons .button-secondary {
+  background: transparent;
+  border-color: var(--color-stage-edge);
+  color: var(--color-on-stage);
+}
+
+/* The grade error sits on the stage: danger red is too dark there */
+.review-stage .form-error {
+  color: var(--color-on-stage);
 }
