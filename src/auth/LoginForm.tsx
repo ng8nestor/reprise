@@ -1,5 +1,6 @@
 import { useId, useState, type FormEvent } from 'react'
 import { supabase } from '../lib/supabase.ts'
+import { preloadSignedIn } from '../signedInChunk.ts'
 import { signInErrorMessage } from './signInError.ts'
 import './auth.css'
 
@@ -37,7 +38,13 @@ export function LoginForm() {
   const describedBy = error ? errorId : undefined
 
   return (
-    <form className="card login-form" onSubmit={handleSubmit}>
+    // Focusing a field means I'm about to sign in: fetch the signed-in
+    // screens now, so they're ready when the session arrives.
+    <form
+      className="card login-form"
+      onSubmit={handleSubmit}
+      onFocus={preloadSignedIn}
+    >
       <div className="field">
         <label htmlFor={emailId}>Email</label>
         <input

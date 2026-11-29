@@ -1,53 +1,22 @@
-import { useState } from 'react'
+import { lazy, Suspense } from 'react'
 import { AccountBar } from './auth/AccountBar.tsx'
 import { LoginForm } from './auth/LoginForm.tsx'
 import { useAuth } from './auth/useAuth.ts'
-import { BrowseHighlights } from './browse/BrowseHighlights.tsx'
-import { CaptureFlow } from './capture/CaptureFlow.tsx'
-import { SentryTestNotice } from './errors/SentryTestNotice.tsx'
-import { Home } from './Home.tsx'
-import { DailyReview } from './review/DailyReview.tsx'
+import { Wordmark } from './brand/Wordmark.tsx'
+import { loadSignedIn } from './signedInChunk.ts'
 
-type Screen = 'home' | 'returnedHome' | 'capture' | 'review' | 'browse'
-
-// Lives only while signed in, so signing out (or a session expiring
-// mid-capture) always starts the next session from home.
-function SignedIn() {
-  const [screen, setScreen] = useState<Screen>('home')
-  const toHome = () => setScreen('returnedHome')
-
-  return (
-    <main>
-      <SentryTestNotice />
-      {screen === 'capture' && <CaptureFlow onExit={toHome} />}
-      {screen === 'review' && <DailyReview onExit={toHome} />}
-      {screen === 'browse' && (
-        <BrowseHighlights
-          onCapture={() => setScreen('capture')}
-          onExit={toHome}
-        />
-      )}
-      {(screen === 'home' || screen === 'returnedHome') && (
-        <Home
-          onCapture={() => setScreen('capture')}
-          onReview={() => setScreen('review')}
-          onBrowse={() => setScreen('browse')}
-          focusOnMount={screen === 'returnedHome'}
-        />
-      )}
-    </main>
-  )
-}
+const SignedIn = lazy(loadSignedIn)
 
 function App() {
   const auth = useAuth()
 
-  // The title renders in every state at the same spot, so loading is just
-  // the title on a calm page and the rest appears below it without a jump.
+  // The wordmark renders in every state at the same spot, so loading is
+  // just the wordmark on a calm page and the rest appears below it without
+  // a jump.
   return (
     <div className="page" aria-busy={auth.status === 'loading'}>
       <header className="page-header">
-        <h1 className="wordmark">reprise</h1>
+        <Wordmark />
         {auth.status === 'signedIn' && (
           <AccountBar email={auth.session.user.email} />
         )}
@@ -59,7 +28,13 @@ function App() {
         </main>
       )}
 
-      {auth.status === 'signedIn' && <SignedIn />}
+      {auth.status === 'signedIn' && (
+        // Nothing while the chunk loads (usually preloaded already); the
+        // header stays put.
+        <Suspense fallback={null}>
+          <SignedIn />
+        </Suspense>
+      )}
     </div>
   )
 }
