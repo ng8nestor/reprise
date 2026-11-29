@@ -50,6 +50,9 @@ export function BrowseHighlights({ onCapture, onExit }: BrowseHighlightsProps) {
   // Set when "Load more" loads the last page, so focus can move off the
   // button as it disappears.
   const focusCountRef = useRef(false)
+  // The "Load more" in flight, if any. New filters or a retry clear it, so a
+  // late reply for the old list can't change the list or move focus.
+  const loadingMoreRef = useRef<ListState | null>(null)
 
   const [filters, setFilters] = useState<BrowseFilters>(NO_FILTERS)
   const [list, setList] = useState<ListState>({ status: 'loading' })
@@ -105,6 +108,7 @@ export function BrowseHighlights({ onCapture, onExit }: BrowseHighlightsProps) {
   }, [list])
 
   function changeFilters(next: BrowseFilters) {
+    loadingMoreRef.current = null
     setFilters(next)
     setList({ status: 'loading' })
   }
@@ -116,6 +120,7 @@ export function BrowseHighlights({ onCapture, onExit }: BrowseHighlightsProps) {
   }
 
   function retry() {
+    loadingMoreRef.current = null
     setList({ status: 'loading' })
     setAttempt((n) => n + 1)
   }
@@ -128,27 +133,27 @@ export function BrowseHighlights({ onCapture, onExit }: BrowseHighlightsProps) {
   async function loadMore() {
     if (list.status !== 'ready' || list.more === 'loading') return
     const loading: ListState = { ...list, more: 'loading' }
+    loadingMoreRef.current = loading
     setList(loading)
     try {
       const page = await fetchHighlightPage(filters, list.nextOffset)
       // Applies only if the list is still the one this started from: new
-      // filters or a retry replace it, and their results win.
+      // filters or a retry replace it, and their results win. Checked before
+      // touching focusCountRef, so a stale reply can't move focus later.
+      if (loadingMoreRef.current !== loading) return
+      loadingMoreRef.current = null
       if (!page.hasMore) focusCountRef.current = true
-      setList((current) =>
-        current === loading
-          ? {
-              status: 'ready',
-              items: [...loading.items, ...page.rows],
-              hasMore: page.hasMore,
-              nextOffset: loading.nextOffset + BROWSE_PAGE_SIZE,
-              more: 'idle',
-            }
-          : current,
-      )
+      setList({
+        status: 'ready',
+        items: [...loading.items, ...page.rows],
+        hasMore: page.hasMore,
+        nextOffset: loading.nextOffset + BROWSE_PAGE_SIZE,
+        more: 'idle',
+      })
     } catch {
-      setList((current) =>
-        current === loading ? { ...loading, more: 'error' } : current,
-      )
+      if (loadingMoreRef.current !== loading) return
+      loadingMoreRef.current = null
+      setList({ ...loading, more: 'error' })
     }
   }
 
