@@ -4,8 +4,8 @@
 
 - Signed: Oct 6, 2026
 - Live: Oct 29, 2026 (capture, save, daily review)
-- DONE: not yet declared. Declared when every box in the DONE checklist below is ticked.
-- After DONE: bug fixes only, no new features or projects.
+- DONE: declared Nov 29, 2026
+- After DONE: bug fixes, plus the v0.2 design refresh below.
 - Soccer predictor: parked until reprise is DONE.
 - Cut to v0.2: search box. (Sentry was cut, then added back on Nov 12.)
 
@@ -34,6 +34,10 @@
    pages from Napoleon), accuracy measured per field.
 9. Design system locked before any CSS. Light theme. One signature animation.
 
+## In v0.2 - Design Refresh
+
+1. Review pass for bugs, then redesign the UI; behavior and data unchanged.
+
 ## Deferred (v0.2+)
 
 - Embeddings / semantic search / "chat with my highlights"
@@ -55,12 +59,12 @@
 
 ## DONE checklist
 
-- [ ] Live URL works on my phone
-- [ ] RLS verified (second account sees nothing)
-- [ ] Capture → review → save works end to end
-- [ ] Daily review works
-- [ ] Filters work (search box if not cut)
-- [ ] Scheduler + parser tests pass in CI
-- [ ] Sentry receives errors
-- [ ] 20-page eval run, accuracy per field in README
-- [ ] README written
+- [x] Live URL works on my phone
+- [x] RLS verified (second account sees nothing)
+- [x] Capture → review → save works end to end
+- [x] Daily review works
+- [x] Filters work (search box if not cut)
+- [x] Scheduler + parser tests pass in CI
+- [x] Sentry receives errors
+- [x] 20-page eval run, accuracy per field in README
+- [x] README written
