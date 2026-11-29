@@ -194,8 +194,9 @@
   min-block-size: calc(var(--text-quote) * var(--leading-relaxed) * 3);
 }
 
+/* tint-ink, not ink-muted: ink-muted on the pink tint is only 4.25:1 */
 .quote-input::placeholder {
-  color: var(--color-ink-muted);
+  color: var(--tint-ink);
 }
 
 /* Chips: toggles for color, codes and symbols */
