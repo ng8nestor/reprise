@@ -41,6 +41,9 @@ const pairs: ReadonlyArray<readonly [string, string]> = [
   ['color-ink', 'color-surface'],
   ['color-ink-muted', 'color-bg'],
   ['color-ink-muted', 'color-surface'],
+  // v1's muted ink failed here (4.25:1); v2's passes, and this keeps it so.
+  ['color-ink-muted', 'color-highlight-pink'],
+  ['color-ink-muted', 'color-highlight-yellow'],
   ['color-on-ink', 'color-ink'],
   // A primary button while it's pending or disabled.
   ['color-on-ink', 'color-ink-muted'],
@@ -50,52 +53,41 @@ const pairs: ReadonlyArray<readonly [string, string]> = [
   ['color-highlight-yellow-ink', 'color-highlight-yellow'],
   ['color-danger', 'color-surface'],
   ['color-danger', 'color-bg'],
+  // The daily review stage: text, the "Know it" pill, the grade error.
+  ['color-on-stage', 'color-stage'],
+  ['color-on-stage-muted', 'color-stage'],
+  ['color-ink', 'color-on-stage'],
 ]
 
-// Pairs that fail and must never be used. Muted text on a tint is the
-// trap: the placeholder and "No text yet" use the tint's own ink instead.
-// If a token change makes one of these pass, it can move up into `pairs`.
-const forbidden: ReadonlyArray<readonly [string, string]> = [
-  ['color-ink-muted', 'color-highlight-pink'],
+// WCAG 1.4.11: the parts that show a control's shape or focus need 3:1.
+const MIN_NON_TEXT_RATIO = 3
+const nonTextPairs: ReadonlyArray<readonly [string, string]> = [
+  // Edges of inputs, chips and secondary buttons.
+  ['color-control-edge', 'color-surface'],
+  ['color-control-edge', 'color-bg'],
+  // The "Again" button's edge and the marks on the stage.
+  ['color-stage-edge', 'color-stage'],
+  // Focus rings: accent on the light screens, white on the stage.
+  ['color-accent', 'color-bg'],
+  ['color-accent', 'color-surface'],
+  ['color-on-stage', 'color-stage'],
 ]
 
-describe('WCAG contrast (minimum 4.5:1)', () => {
-  it.each(
-    pairs.map(([fg, bg]) => {
-      const ratio = contrastRatio(hexToken(fg), hexToken(bg))
-      return {
-        name: `${fg} on ${bg}: ${ratio.toFixed(2)}:1`,
-        ratio,
-      }
-    }),
-  )('$name', ({ ratio }) => {
+function cases(list: ReadonlyArray<readonly [string, string]>) {
+  return list.map(([fg, bg]) => {
+    const ratio = contrastRatio(hexToken(fg), hexToken(bg))
+    return { name: `${fg} on ${bg}: ${ratio.toFixed(2)}:1`, ratio }
+  })
+}
+
+describe('WCAG contrast for text (minimum 4.5:1)', () => {
+  it.each(cases(pairs))('$name', ({ ratio }) => {
     expect(ratio).toBeGreaterThanOrEqual(MIN_RATIO)
   })
 })
 
-describe('muted text never sits on a tint', () => {
-  const css = [
-    '../src/capture/capture.css',
-    '../src/highlights/highlightSummary.css',
-  ]
-    .map((path) => readFileSync(new URL(path, import.meta.url), 'utf8'))
-    .join('\n')
-
-  it.each(forbidden.map(([fg, bg]) => ({ fg, bg })))(
-    '$fg on $bg is below 4.5:1',
-    ({ fg, bg }) => {
-      expect(contrastRatio(hexToken(fg), hexToken(bg))).toBeLessThan(MIN_RATIO)
-    },
-  )
-
-  // Rules that draw on the tint (background: var(--tint)) or sit inside one.
-  it.each(['.quote-input::placeholder', '.summary-empty'])(
-    '%s does not use ink-muted',
-    (selector) => {
-      const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-      const rule = new RegExp(`${escaped}\\s*\\{([^}]*)\\}`).exec(css)?.[1]
-      expect(rule).toBeDefined()
-      expect(rule).not.toContain('--color-ink-muted')
-    },
-  )
+describe('WCAG contrast for control edges and focus (minimum 3:1)', () => {
+  it.each(cases(nonTextPairs))('$name', ({ ratio }) => {
+    expect(ratio).toBeGreaterThanOrEqual(MIN_NON_TEXT_RATIO)
+  })
 })

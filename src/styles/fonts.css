@@ -1,0 +1,35 @@
+/* Self-hosted, Latin-subset fonts (public/fonts, OFL; DESIGN.md has the
+   exact fontTools commands). A browser only downloads a face when text on
+   the screen uses it: the sign-in screen needs Inter Tight alone (preloaded
+   in index.html); Newsreader arrives with the first quote or heading. */
+
+/* optional, not swap: the text paints once, in Inter Tight if the
+   preloaded file is there within the first ~100ms, otherwise in the system
+   font for that page view (cached for the next one). swap repainted every
+   label when the font landed, which Lighthouse counted as a 2.0s LCP on
+   mobile (docs/design: 0.8s with optional). */
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/fonts/inter-tight-400-700.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: optional;
+}
+
+/* Weight 400 only, with optical sizing (opsz 6-72) kept: the same face is
+   drawn finer for a 32px review quote than for an 18px card. */
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
