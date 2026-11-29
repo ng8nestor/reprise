@@ -1,3 +1,4 @@
+import { Accent } from '../brand/Accent.tsx'
 import { useEffect, useId, useRef, useState, type RefObject } from 'react'
 import { CODES, COLORS } from '../../shared/vocabulary.ts'
 import { fetchBooks, type Book } from '../capture/books.ts'
@@ -160,7 +161,7 @@ export function BrowseHighlights({ onCapture, onExit }: BrowseHighlightsProps) {
   return (
     <section className="stack" aria-busy={list.status === 'loading'}>
       <h2 ref={headingRef} tabIndex={-1} className="step-heading">
-        Browse highlights
+        <Accent text="Browse highlights" />
       </h2>
 
       <button

@@ -7,10 +7,13 @@ import { ErrorFallback } from './ErrorFallback.tsx'
 
 describe('ErrorFallback', () => {
   const html = renderToStaticMarkup(<ErrorFallback />)
+  // What a screen reader reads, without the markup (the heading's accent
+  // word is in an <em>).
+  const text = html.replace(/<[^>]+>/g, '')
 
   it('says something went wrong, calmly', () => {
-    expect(html).toContain('Something went wrong')
-    expect(html).toContain('Anything you already saved is safe.')
+    expect(text).toContain('Something went wrong')
+    expect(text).toContain('Anything you already saved is safe.')
   })
 
   it('offers one Reload button', () => {
@@ -23,7 +26,11 @@ describe('ErrorFallback', () => {
   })
 
   it('keeps the wordmark so the page still looks like reprise', () => {
-    expect(html).toContain('>reprise</h1>')
+    // The traced wordmark, drawn in the text colour, with its name for
+    // screen readers.
+    expect(html).toMatch(/<h1 class="wordmark"><svg[^>]*aria-hidden="true"/)
+    expect(html).toContain('fill="currentColor"')
+    expect(html).toContain('<span class="visually-hidden">reprise</span></h1>')
   })
 
   it('uses shared classes only, with no inline styles or colors', () => {

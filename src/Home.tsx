@@ -78,28 +78,18 @@ export function Home({
         ref={reviewFocal ? undefined : focalRef}
         type="button"
         className={
-          reviewFocal
-            ? 'button button-secondary'
-            : 'button button-primary button-focal'
+          reviewFocal ? 'home-row' : 'button button-primary button-focal'
         }
         onClick={onCapture}
       >
         Capture a page
       </button>
       {due.status === 'unknown' && (
-        <button
-          type="button"
-          className="button button-secondary"
-          onClick={onReview}
-        >
+        <button type="button" className="home-row" onClick={onReview}>
           Review today
         </button>
       )}
-      <button
-        type="button"
-        className="button button-secondary"
-        onClick={onBrowse}
-      >
+      <button type="button" className="home-row" onClick={onBrowse}>
         Browse highlights
       </button>
     </section>

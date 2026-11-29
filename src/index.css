@@ -11,11 +11,16 @@ body {
   color: var(--color-ink);
   font-family: var(--font-ui);
   font-size: var(--text-base);
+  font-weight: var(--weight-regular);
   line-height: var(--leading-normal);
+  /* Newsreader ships one weight: never fake a bold or an italic */
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 :focus-visible {
-  outline: var(--focus-width) solid var(--color-ink);
+  outline: var(--focus-width) solid var(--color-accent);
   outline-offset: var(--focus-width);
 }
 
@@ -24,7 +29,7 @@ body {
 .page {
   max-width: var(--content-max);
   margin-inline: auto;
-  padding: var(--space-6) var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-6);
 }
 
 .page-header {
@@ -32,16 +37,22 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3) var(--space-4);
+  gap: var(--space-2) var(--space-4);
   min-height: var(--tap-min);
   margin-block-end: var(--space-6);
 }
 
+/* The wordmark is a traced path (src/brand/Wordmark.tsx), in currentColor */
 .wordmark {
+  display: flex;
   margin: 0;
-  font-size: var(--text-lg);
-  font-weight: var(--weight-strong);
-  line-height: var(--leading-tight);
+  line-height: 1;
+}
+
+.wordmark svg {
+  display: block;
+  height: var(--wordmark-height);
+  width: auto;
 }
 
 .card {
@@ -72,9 +83,8 @@ body {
   font-size: var(--text-base);
   color: var(--color-ink);
   background: var(--color-surface);
-  /* ink-muted, not a border token: an input's edge needs 3:1 contrast */
-  border: var(--border-width) solid var(--color-ink-muted);
-  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--color-control-edge);
+  border-radius: var(--radius-md);
 }
 
 .form-error {
@@ -85,15 +95,15 @@ body {
   color: var(--color-danger);
 }
 
-/* Buttons are ink (DESIGN.md: brand pink stays in the logo) */
+/* Buttons: ink pills (DESIGN.md: pink stays a highlight, never a button) */
 
 .button {
   min-height: var(--tap-min);
   padding-inline: var(--space-5);
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   font: inherit;
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-medium);
   cursor: pointer;
 }
 
@@ -111,8 +121,8 @@ body {
 }
 
 .button-secondary {
-  background: transparent;
-  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  border-color: var(--color-control-edge);
   color: var(--color-ink);
 }
 
@@ -127,8 +137,8 @@ body {
 /* The one main action on a screen */
 .button-focal {
   width: 100%;
-  min-height: calc(var(--tap-min) + var(--space-4));
-  font-size: var(--text-quote);
+  min-height: var(--tap-large);
+  font-size: var(--text-md);
 }
 
 /* A way out that should be easy to find but never compete with the main
@@ -141,20 +151,47 @@ body {
 }
 
 .button-danger {
-  background: transparent;
-  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  border-color: var(--color-control-edge);
   color: var(--color-danger);
 }
 
-/* Home: the focal action first, anything secondary below it */
+/* Home: the focal pill first, then hairline rows */
 
 .home {
   display: grid;
-  gap: var(--space-4);
 }
 
-.home > .button {
+.home > .button-focal {
+  margin-block-end: var(--space-6);
+}
+
+.home-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
+  min-height: var(--tap-large);
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  text-align: start;
+  color: var(--color-ink);
+  background: transparent;
+  border: 0;
+  border-block-start: var(--border-width) solid var(--color-border-strong);
+  cursor: pointer;
+}
+
+.home-row:last-child {
+  border-block-end: var(--border-width) solid var(--color-border-strong);
+}
+
+/* Decoration: the empty alt text keeps screen readers from saying "arrow" */
+.home-row::after {
+  content: '→' / '';
+  color: var(--color-ink-muted);
 }
 
 /* Shared text styles */

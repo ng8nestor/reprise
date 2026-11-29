@@ -1,3 +1,4 @@
+import { Accent } from '../brand/Accent.tsx'
 import type { ExtractErrorView } from './extractError.ts'
 import { useFocusOnMount } from './useFocusOnMount.ts'
 
@@ -12,7 +13,7 @@ export function ReadingStep({ photoUrl, onCancel }: ReadingStepProps) {
   return (
     <section className="stack" aria-busy="true">
       <h2 ref={headingRef} tabIndex={-1} className="step-heading">
-        Reading your highlights…
+        <Accent text="Reading your highlights…" />
       </h2>
       <p className="muted" role="status">
         This usually takes 15 to 40 seconds.
@@ -56,7 +57,7 @@ export function FailedStep({
   return (
     <section className="stack">
       <h2 ref={headingRef} tabIndex={-1} className="step-heading">
-        That didn't work
+        <Accent text="That didn't work" />
       </h2>
       <p className="form-error" role="alert">
         {error.message}

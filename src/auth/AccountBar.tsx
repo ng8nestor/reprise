@@ -40,7 +40,7 @@ export function AccountBar({ email }: AccountBarProps) {
       <p className="account-email">{email}</p>
       <button
         type="button"
-        className="button button-secondary"
+        className="button button-quiet"
         aria-disabled={pending}
         aria-describedby={error ? errorId : undefined}
         onClick={() => void handleSignOut()}
