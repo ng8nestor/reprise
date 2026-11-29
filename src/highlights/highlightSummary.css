@@ -44,11 +44,12 @@
   margin: 0;
 }
 
-/* A card with no text yet (review screen only) */
+/* A card with no text yet (review screen only). It sits on the tint, so
+   tint-ink, not ink-muted (only 4.25:1 on the pink tint). */
 .summary-empty {
   font-family: var(--font-ui);
   font-size: var(--text-sm);
-  color: var(--color-ink-muted);
+  color: var(--tint-ink);
 }
 
 /* Codes and symbols written next to the highlight. Read-only, so they're
