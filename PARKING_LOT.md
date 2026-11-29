@@ -17,8 +17,7 @@ From the v0.2 review pass (Nov 29), too big or too opinionated for a bug fix:
 
 - Leaked password protection is off in Supabase Auth (security advisor warning). A dashboard setting, not code; check whether the plan includes it.
 - Rate limit /api/extract per user. Auth already stops strangers; this would cap what a stolen session could spend.
-- Bundle is 587 KB (172 KB gzip), over Vite's 500 KB warning. Measure what is in it before splitting anything (Sentry and supabase-js are the likely bulk).
+- Drop Supabase's realtime client (55 KB minified, never used) by calling @supabase/auth-js, postgrest-js and storage-js directly instead of supabase-js. Three direct dependencies; parked in the v0.2 refresh.
 - Daily review ignores a tap that lands within the double-tap window (`event.detail > 1`), so grading two cards very fast drops the second tap silently. Decide between keeping the guard, a short lockout after each card, or showing that the tap was ignored.
 - `auth_unavailable` (502 from /api/extract) shows "Couldn't read this page", which blames the photo. Give it its own message.
 - Component or end-to-end tests: the stale-photo and stale "Load more" fixes have no automated test because there is no component test setup (would need a new dev dependency).
-- Secondary buttons and book options use --color-border-strong (1.5:1). Not a WCAG failure, since the label identifies the button, but the edge is faint. Revisit in the design refresh.
